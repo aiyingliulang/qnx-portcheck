@@ -25,11 +25,13 @@ high   A01  main.c:9  int loop = epoll_create1(0);
     Try QNX poll() for readiness. Redesign edge-triggered and one-shot behavior explicitly.
 ```
 
+The score starts at 100 and subtracts severity-weighted points per distinct review rule triggered, without estimating the likelihood of compatibility or the percentage of code that runs on QNX.
+
 The portable input reader scores 100/100 with zero findings. It demonstrates a smaller POSIX design and performs a different job from the file monitor.
 
 ## How the QNX 8.0 evidence fits together
 
-* [rules.py](rules.py) defines 40 review triggers. A02 and H03 point to [QNX 8.0 inotify initialization](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/inotify_init.html) and the [library migration notes](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/c_apps.html). The watch may be reusable with libfsnotify. Verify the events needed by your application.
+* [rules.py](rules.py) defines 40 review triggers. A02 and H03 point to [QNX 8.0 inotify initialization](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/inotify_init.html). For broader context, see the [library migration notes](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/c_apps.html). The watch may be reusable with libfsnotify. Verify the events needed by your application.
 * A01 suggests [poll()](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/poll.html) for descriptor readiness. F01 asks whether the Linux data you read exists in [QNX /proc](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html). A process control file cannot supply Linux load averages by itself.
 * [portcheck.py](portcheck.py) uses matches() and scan() to produce report.json with schema version, target, files, skipped paths, score, penalties and findings. Each finding carries a rule, severity, relative path, line, excerpt, action and reference URL. html() displays the same evidence. checklist() groups every location into PORTING-CHECKLIST.md by priority.
 * write() copies [toolchain.cmake.in](toolchain.cmake.in) to qnx.cmake. It selects QNX, [qcc and q++](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html), an x86_64 compiler variant and target search roots. See the [QNX CMake guide](https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/port_CMake.html).
