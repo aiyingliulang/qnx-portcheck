@@ -51,3 +51,9 @@ Start at 100. Deduct 12 for each distinct high rule (platform dependency), 6 for
 The scanner recognizes common C/C++ extensions, CMakeLists.txt, .cmake, Makefile, GNUmakefile and .mk. It ignores symlinks within the tree and directories listed in IGNORE. Invalid UTF-8 and binary inputs with NULs are skipped. Lexical matching cannot resolve macros, conditional compilation, raw strings, complex build quoting or indirect calls reliably. A match can be intentional. Documentation links provide context for review. Availability depends on the installed SDK, libraries, drivers and image. A clean score cannot prove a port works.
 
 See [design](DESIGN.md) and [tests](tests/test_portcheck.py). MIT licensed.
+
+## Demo
+
+[Watch or download the 79-second captioned MP4](https://raw.githubusercontent.com/aiyingliulang/qnx-portcheck/main/assets/qnx-portcheck.mp4) · [Timed script](demo-script.md)
+
+![HTML review of the Linux sample](assets/report.png)
